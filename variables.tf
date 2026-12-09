@@ -11,9 +11,14 @@ Optional:
     - enabled
     - retention_days
     - storage_account_access_key
-    - storage_account_access_key_key_vault_id (alternative to storage_account_access_key - read from Key Vault instead)
-    - storage_account_access_key_key_vault_secret_name (alternative to storage_account_access_key - read from Key Vault instead)
+    - storage_account_access_key_key_vault_id (with storage_account_access_key_key_vault_secret_name, reads storage_account_access_key from Key Vault instead)
+    - storage_account_access_key_key_vault_secret_name (with storage_account_access_key_key_vault_id, reads storage_account_access_key from Key Vault instead)
     - storage_endpoint
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +33,12 @@ EOT
     storage_account_access_key_key_vault_id          = optional(string)
     storage_account_access_key_key_vault_secret_name = optional(string)
     storage_endpoint                                 = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
