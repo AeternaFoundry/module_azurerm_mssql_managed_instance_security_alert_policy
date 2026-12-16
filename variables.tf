@@ -43,6 +43,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.mssql_managed_instance_security_alert_policies : (
+        (v.storage_account_access_key_key_vault_id == null) == (v.storage_account_access_key_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both storage_account_access_key_key_vault_id and storage_account_access_key_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_managed_instance_security_alert_policies : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -78,7 +86,7 @@ EOT
         v.disabled_alerts == null || (alltrue([for x in v.disabled_alerts : contains(["Sql_Injection", "Sql_Injection_Vulnerability", "Access_Anomaly", "Data_Exfiltration", "Unsafe_Action", "Brute_Force"], x)]))
       )
     ])
-    error_message = "must be one of: Sql_Injection, Sql_Injection_Vulnerability, Access_Anomaly, Data_Exfiltration, Unsafe_Action, Brute_Force"
+    error_message = "must be one of: \"Sql_Injection\", \"Sql_Injection_Vulnerability\", \"Access_Anomaly\", \"Data_Exfiltration\", \"Unsafe_Action\", \"Brute_Force\""
   }
   validation {
     condition = alltrue([
