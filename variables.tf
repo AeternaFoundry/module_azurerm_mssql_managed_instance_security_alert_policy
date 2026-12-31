@@ -83,6 +83,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.mssql_managed_instance_security_alert_policies : (
+        can(regex("^[0-9a-z]([-0-9a-z]{0,61}[0-9a-z])?$", v.managed_instance_name))
+      )
+    ])
+    error_message = "can contain only lowercase letters, numbers, and '-', but can't start or end with '-' or have more than 63 characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_managed_instance_security_alert_policies : (
         v.disabled_alerts == null || (alltrue([for x in v.disabled_alerts : contains(["Sql_Injection", "Sql_Injection_Vulnerability", "Access_Anomaly", "Data_Exfiltration", "Unsafe_Action", "Brute_Force"], x)]))
       )
     ])
@@ -112,6 +120,5 @@ EOT
     ])
     error_message = "must not be empty"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
